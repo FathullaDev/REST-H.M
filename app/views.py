@@ -169,94 +169,168 @@ from app.serializers import *
 #         serializer = CategorySerializer(category, many=True)
 #         return Response(data=serializer.data, status=status.HTTP_200_OK)
 
-class CategoryDetailApi(APIView):
-    def get(self,request,pk):
-        category=get_object_or_404(Categories,pk=pk)
-        serializer=CategorySerializer(category)
-        return Response(data=serializer.data,status=status.HTTP_200_OK)
+# class CategoryDetailApi(APIView):
+#     def get(self,request,pk):
+#         category=get_object_or_404(Categories,pk=pk)
+#         serializer=CategorySerializer(category)
+#         return Response(data=serializer.data,status=status.HTTP_200_OK)
+#
+#     @swagger_auto_schema(request_body=CategorySerializer)
+#     def put(self,request,pk):
+#         category=get_object_or_404(Categories,pk=pk)
+#         serializer=CategorySerializer(instance=category,data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(data=serializer.data, status=status.HTTP_201_CREATED)
+#
+#     @swagger_auto_schema(request_body=CategorySerializer)
+#     def patch(self,request,pk):
+#         category=get_object_or_404(Categories,pk=pk)
+#         serializer=CategorySerializer(category,data=request.data,partial=True)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(data=serializer.data, status=status.HTTP_201_CREATED)
+#
+#     def delete(self, request, pk):
+#         category = get_object_or_404(Categories, pk=pk)
+#         category.delete()
+#         return Response(
+#             {"detail": "Category deleted successfully"},
+#             status=status.HTTP_204_NO_CONTENT
+#         )
+#
+# class ProductDetailApi(APIView):
+#
+#     def get(self, request, pk):
+#         product = get_object_or_404(Products, pk=pk)
+#         serializer = ProductsSerializer(product)
+#         return Response(serializer.data, status=status.HTTP_200_OK)
+#
+#     @swagger_auto_schema(request_body=ProductsSerializer)
+#     def put(self, request, pk):
+#         product = get_object_or_404(Products, pk=pk)
+#         serializer = ProductsSerializer(product, data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
+#
+#     @swagger_auto_schema(request_body=ProductsSerializer)
+#     def patch(self, request, pk):
+#         product = get_object_or_404(Products, pk=pk)
+#         serializer = ProductsSerializer(product, data=request.data, partial=True)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
+#
+#     def delete(self, request, pk):
+#         product = get_object_or_404(Products, pk=pk)
+#         product.delete()
+#         return Response(
+#             {"detail": "Product deleted successfully"},
+#             status=status.HTTP_204_NO_CONTENT
+#         )
+#
+# class SupplierDetailApi(APIView):
+#
+#     def get(self, request, pk):
+#         supplier = get_object_or_404(Suppliers, pk=pk)
+#         serializer = SuppliersSerializer(supplier)
+#         return Response(serializer.data, status=status.HTTP_200_OK)
+#
+#     @swagger_auto_schema(request_body=SuppliersSerializer)
+#     def put(self, request, pk):
+#         supplier = get_object_or_404(Suppliers, pk=pk)
+#         serializer = SuppliersSerializer(supplier, data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
+#
+#     @swagger_auto_schema(request_body=SuppliersSerializer)
+#     def patch(self, request, pk):
+#         supplier = get_object_or_404(Suppliers, pk=pk)
+#         serializer = SuppliersSerializer(supplier, data=request.data, partial=True)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
+#
+#     def delete(self, request, pk):
+#         supplier = get_object_or_404(Suppliers, pk=pk)
+#         supplier.delete()
+#         return Response(
+#             {"detail": "Supplier deleted successfully"},
+#             status=status.HTTP_204_NO_CONTENT
+#         )
 
-    @swagger_auto_schema(request_body=CategorySerializer)
-    def put(self,request,pk):
-        category=get_object_or_404(Categories,pk=pk)
-        serializer=CategorySerializer(category,data=request.data)
+class NewsDetailAPI(APIView):
+
+    def get(self, request, pk):
+        new = get_object_or_404(News, pk=pk)
+        serializer = NewsSerializer(new)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    @swagger_auto_schema(request_body=NewsSerializer)
+    def post(self, request):
+        serializer = NewsSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response(data=serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
 
-    @swagger_auto_schema(request_body=CategorySerializer)
-    def patch(self,request,pk):
-        category=get_object_or_404(Categories,pk=pk)
-        serializer=CategorySerializer(category,data=request.data,partial=True)
+    @swagger_auto_schema(request_body=NewsSerializer)
+    def put(self, request, pk):
+        new = get_object_or_404(News, pk=pk)
+        serializer = NewsSerializer(new, data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response(data=serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    @swagger_auto_schema(request_body=NewsSerializer)
+    def patch(self, request, pk):
+        new = get_object_or_404(News, pk=pk)
+        serializer = NewsSerializer(new, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
 
     def delete(self, request, pk):
-        category = get_object_or_404(Categories, pk=pk)
+        new = get_object_or_404(News, pk=pk)
+        new.delete()
+        return Response(
+            {"detail": "New deleted successfully"},
+            status=status.HTTP_204_NO_CONTENT
+        )
+class CatsDetailAPI(APIView):
+    def get(self, request, pk):
+        category = get_object_or_404(Category, pk=pk)
+        serializer = NewsSerializer(category)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    @swagger_auto_schema(request_body=CategorySerializer)
+    def post(self, request):
+        serializer = CategorySerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    @swagger_auto_schema(request_body=CategorySerializer)
+    def put(self, request, pk):
+        category = get_object_or_404(News, pk=pk)
+        serializer = CategorySerializer(category, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    @swagger_auto_schema(request_body=CategorySerializer)
+    def patch(self, request, pk):
+        category = get_object_or_404(Category, pk=pk)
+        serializer = CategorySerializer(category, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+    def delete(self, request, pk):
+        category = get_object_or_404(Category, pk=pk)
         category.delete()
         return Response(
             {"detail": "Category deleted successfully"},
-            status=status.HTTP_204_NO_CONTENT
-        )
-
-class ProductDetailApi(APIView):
-
-    def get(self, request, pk):
-        product = get_object_or_404(Products, pk=pk)
-        serializer = ProductsSerializer(product)
-        return Response(serializer.data, status=status.HTTP_200_OK)
-
-    @swagger_auto_schema(request_body=ProductsSerializer)
-    def put(self, request, pk):
-        product = get_object_or_404(Products, pk=pk)
-        serializer = ProductsSerializer(product, data=request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-
-    @swagger_auto_schema(request_body=ProductsSerializer)
-    def patch(self, request, pk):
-        product = get_object_or_404(Products, pk=pk)
-        serializer = ProductsSerializer(product, data=request.data, partial=True)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-
-    def delete(self, request, pk):
-        product = get_object_or_404(Products, pk=pk)
-        product.delete()
-        return Response(
-            {"detail": "Product deleted successfully"},
-            status=status.HTTP_204_NO_CONTENT
-        )
-
-class SupplierDetailApi(APIView):
-
-    def get(self, request, pk):
-        supplier = get_object_or_404(Suppliers, pk=pk)
-        serializer = SuppliersSerializer(supplier)
-        return Response(serializer.data, status=status.HTTP_200_OK)
-
-    @swagger_auto_schema(request_body=SuppliersSerializer)
-    def put(self, request, pk):
-        supplier = get_object_or_404(Suppliers, pk=pk)
-        serializer = SuppliersSerializer(supplier, data=request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-
-    @swagger_auto_schema(request_body=SuppliersSerializer)
-    def patch(self, request, pk):
-        supplier = get_object_or_404(Suppliers, pk=pk)
-        serializer = SuppliersSerializer(supplier, data=request.data, partial=True)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-
-    def delete(self, request, pk):
-        supplier = get_object_or_404(Suppliers, pk=pk)
-        supplier.delete()
-        return Response(
-            {"detail": "Supplier deleted successfully"},
             status=status.HTTP_204_NO_CONTENT
         )

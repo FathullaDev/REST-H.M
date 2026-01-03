@@ -30,6 +30,10 @@ urlpatterns=[
     # path('categories/<slug:slug>/',categories_detail_view),
     # path('suppliers/<slug:slug>/',suppliers_detail_view),
     # path('products/<slug:slug>/',products_detail_view),
-    path('category/',CategoryApi.as_view()),
-    path('category/<int:pk>/',CategoryDetailApi.as_view())
+    # path('category/',CategoryApi.as_view()),
+    # path('category/<int:pk>/',CategoryDetailApi.as_view())
+    path('news/<int:pk>/',NewsDetailAPI.as_view()),
+    path('category/<int:pk>/',CatsDetailAPI.as_view()),
+    path('news/', NewsDetailAPI.as_view()),
+    path('category/', CatsDetailAPI.as_view()),
 ]
