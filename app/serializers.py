@@ -105,65 +105,91 @@ category titleda bosh harf kichikina bolsa raqam bolsa xato qaytarsin (group n71
 #         return instance
 
 from rest_framework import serializers
-from .models import Category, News
+from .models import *
 
 
-class CategorySerializer(serializers.Serializer):
-    id = serializers.IntegerField(read_only=True)
-    title = serializers.CharField(max_length=100)
+# class CategorySerializer(serializers.Serializer):
+#     id = serializers.IntegerField(read_only=True)
+#     title = serializers.CharField(max_length=100)
+#
+#     def create(self, validated_data):
+#         return Category.objects.create(**validated_data)
+#
+#     def update(self, instance, validated_data):
+#         instance.title = validated_data.get('title', instance.title)
+#         instance.save()
+#         return instance
+#
+#     def validate_title(self,value):
+#         first_char=value[0]
+#         if first_char.isdigit() or first_char.islower():
+#             raise serializers.ValidationError("group n71")
+#         return value
+#
+# class NewsSerializer(serializers.Serializer):
+#     id = serializers.IntegerField(read_only=True)
+#     title = serializers.CharField(max_length=100)
+#     content = serializers.CharField(allow_blank=True, allow_null=True)
+#     created_ed = serializers.DateTimeField(read_only=True)
+#     updated_ed = serializers.DateTimeField(read_only=True)
+#     photo = serializers.ImageField(required=False, allow_null=True)
+#     is_bool = serializers.BooleanField(default=False)
+#     category = serializers.PrimaryKeyRelatedField(
+#         queryset=Category.objects.all()
+#     )
+#     views = serializers.IntegerField()
+#
+#     def create(self, validated_data):
+#         full_name="Nasrullayev Fathulla"
+#         validated_data['title']=(
+#             f"{validated_data['title']} - {full_name}"
+#         )
+#         return News.objects.create(**validated_data)
+#
+#     def update(self, instance, validated_data):
+#         instance.title = validated_data.get('title', instance.title)
+#         instance.content = validated_data.get('content', instance.content)
+#         instance.photo = validated_data.get('photo', instance.photo)
+#         instance.is_bool = validated_data.get('is_bool', instance.is_bool)
+#         instance.category = validated_data.get('category', instance.category)
+#         instance.views = validated_data.get('views', instance.views)
+#         instance.save()
+#         return instance
+#
+#     def validate_title(self,value):
+#         if re.search(r'\d',value):
+#             raise serializers.ValidationError(
+#                 "Title da raqam bolsihi mumkin emas"
+#             )
+#         return value
+#
+#     def to_representation(self, instance):
+#         data=super().to_representation(instance)
+#         data['full_name']="Nasrullayev Fathulla"
+#         return data
 
-    def create(self, validated_data):
-        return Category.objects.create(**validated_data)
+class ActorSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Actor
+        fields = '__all__'
 
-    def update(self, instance, validated_data):
-        instance.title = validated_data.get('title', instance.title)
-        instance.save()
-        return instance
 
-    def validate_title(self,value):
-        first_char=value[0]
-        if first_char.isdigit() or first_char.islower():
-            raise serializers.ValidationError("group n71")
-        return value
-
-class NewsSerializer(serializers.Serializer):
-    id = serializers.IntegerField(read_only=True)
-    title = serializers.CharField(max_length=100)
-    content = serializers.CharField(allow_blank=True, allow_null=True)
-    created_ed = serializers.DateTimeField(read_only=True)
-    updated_ed = serializers.DateTimeField(read_only=True)
-    photo = serializers.ImageField(required=False, allow_null=True)
-    is_bool = serializers.BooleanField(default=False)
-    category = serializers.PrimaryKeyRelatedField(
-        queryset=Category.objects.all()
+class MovieSerializer(serializers.ModelSerializer):
+    actor = serializers.PrimaryKeyRelatedField(
+        many=True, queryset=Actor.objects.all()
     )
-    views = serializers.IntegerField()
 
-    def create(self, validated_data):
-        full_name="Nasrullayev Fathulla"
-        validated_data['title']=(
-            f"{validated_data['title']} - {full_name}"
-        )
-        return News.objects.create(**validated_data)
+    class Meta:
+        model = Movie
+        fields = '__all__'
 
-    def update(self, instance, validated_data):
-        instance.title = validated_data.get('title', instance.title)
-        instance.content = validated_data.get('content', instance.content)
-        instance.photo = validated_data.get('photo', instance.photo)
-        instance.is_bool = validated_data.get('is_bool', instance.is_bool)
-        instance.category = validated_data.get('category', instance.category)
-        instance.views = validated_data.get('views', instance.views)
-        instance.save()
-        return instance
 
-    def validate_title(self,value):
-        if re.search(r'\d',value):
-            raise serializers.ValidationError(
-                "Title da raqam bolsihi mumkin emas"
-            )
-        return value
+class CommentMovieSerializer(serializers.ModelSerializer):
+    author = serializers.ReadOnlyField(source='author.username')
 
-    def to_representation(self, instance):
-        data=super().to_representation(instance)
-        data['full_name']="Nasrullayev Fathulla"
-        return data
+    class Meta:
+        model = CommentMovie
+        fields = ['id', 'movie', 'author', 'title']
+
+# class ActionSerializer(serializers.Serializer):
+#     actor_id=serializers.IntegerField()

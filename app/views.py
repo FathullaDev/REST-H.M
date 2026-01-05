@@ -3,12 +3,13 @@ import json
 import os
 
 from rest_framework import status
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view,action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.status import HTTP_201_CREATED, HTTP_404_NOT_FOUND, HTTP_400_BAD_REQUEST
 from drf_yasg.utils import swagger_auto_schema
 from rest_framework.views import APIView
-
+from rest_framework.viewsets import ModelViewSet
 from app.models import *
 from app.serializers import *
 
@@ -261,76 +262,105 @@ from app.serializers import *
 #             status=status.HTTP_204_NO_CONTENT
 #         )
 
-class NewsDetailAPI(APIView):
+# class NewsDetailAPI(APIView):
+#
+#     def get(self, request, pk):
+#         new = get_object_or_404(News, pk=pk)
+#         serializer = NewsSerializer(new)
+#         return Response(serializer.data, status=status.HTTP_200_OK)
+#
+#     @swagger_auto_schema(request_body=NewsSerializer)
+#     def post(self, request):
+#         serializer = NewsSerializer(data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
+#
+#     @swagger_auto_schema(request_body=NewsSerializer)
+#     def put(self, request, pk):
+#         new = get_object_or_404(News, pk=pk)
+#         serializer = NewsSerializer(new, data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
+#
+#     @swagger_auto_schema(request_body=NewsSerializer)
+#     def patch(self, request, pk):
+#         new = get_object_or_404(News, pk=pk)
+#         serializer = NewsSerializer(new, data=request.data, partial=True)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
+#
+#     def delete(self, request, pk):
+#         new = get_object_or_404(News, pk=pk)
+#         new.delete()
+#         return Response(
+#             {"detail": "New deleted successfully"},
+#             status=status.HTTP_204_NO_CONTENT
+#         )
+# class CatsDetailAPI(APIView):
+#     def get(self, request, pk):
+#         category = get_object_or_404(Category, pk=pk)
+#         serializer = NewsSerializer(category)
+#         return Response(serializer.data, status=status.HTTP_200_OK)
+#
+#     @swagger_auto_schema(request_body=CategorySerializer)
+#     def post(self, request):
+#         serializer = CategorySerializer(data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
+#
+#     @swagger_auto_schema(request_body=CategorySerializer)
+#     def put(self, request, pk):
+#         category = get_object_or_404(News, pk=pk)
+#         serializer = CategorySerializer(category, data=request.data)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
+#
+#     @swagger_auto_schema(request_body=CategorySerializer)
+#     def patch(self, request, pk):
+#         category = get_object_or_404(Category, pk=pk)
+#         serializer = CategorySerializer(category, data=request.data, partial=True)
+#         serializer.is_valid(raise_exception=True)
+#         serializer.save()
+#         return Response(serializer.data, status=status.HTTP_201_CREATED)
+#
+#     def delete(self, request, pk):
+#         category = get_object_or_404(Category, pk=pk)
+#         category.delete()
+#         return Response(
+#             {"detail": "Category deleted successfully"},
+#             status=status.HTTP_204_NO_CONTENT
+#         )
 
-    def get(self, request, pk):
-        new = get_object_or_404(News, pk=pk)
-        serializer = NewsSerializer(new)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+# class NewsModelViewSet(ModelViewSet):
+#     queryset=News.objects.all()
+#     serializer_class = NewsSerializer
+#
+# class CategoryModelViewSet(ModelViewSet):
+#     queryset=Category.objects.all()
+#     serializer_class = CategorySerializer
 
-    @swagger_auto_schema(request_body=NewsSerializer)
-    def post(self, request):
-        serializer = NewsSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+class ActorViewSet(ModelViewSet):
+    queryset = Actor.objects.all()
+    serializer_class = ActorSerializer
 
-    @swagger_auto_schema(request_body=NewsSerializer)
-    def put(self, request, pk):
-        new = get_object_or_404(News, pk=pk)
-        serializer = NewsSerializer(new, data=request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
 
-    @swagger_auto_schema(request_body=NewsSerializer)
-    def patch(self, request, pk):
-        new = get_object_or_404(News, pk=pk)
-        serializer = NewsSerializer(new, data=request.data, partial=True)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+class MovieViewSet(ModelViewSet):
+    queryset = Movie.objects.all()
+    serializer_class = MovieSerializer
 
-    def delete(self, request, pk):
-        new = get_object_or_404(News, pk=pk)
-        new.delete()
-        return Response(
-            {"detail": "New deleted successfully"},
-            status=status.HTTP_204_NO_CONTENT
-        )
-class CatsDetailAPI(APIView):
-    def get(self, request, pk):
-        category = get_object_or_404(Category, pk=pk)
-        serializer = NewsSerializer(category)
-        return Response(serializer.data, status=status.HTTP_200_OK)
 
-    @swagger_auto_schema(request_body=CategorySerializer)
-    def post(self, request):
-        serializer = CategorySerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+class CommentMovieViewSet(ModelViewSet):
+    queryset = CommentMovie.objects.all()
+    serializer_class = CommentMovieSerializer
+    permission_classes = [IsAuthenticated]
 
-    @swagger_auto_schema(request_body=CategorySerializer)
-    def put(self, request, pk):
-        category = get_object_or_404(News, pk=pk)
-        serializer = CategorySerializer(category, data=request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    def get_queryset(self):
+        return CommentMovie.objects.filter(author=self.request.user)
 
-    @swagger_auto_schema(request_body=CategorySerializer)
-    def patch(self, request, pk):
-        category = get_object_or_404(Category, pk=pk)
-        serializer = CategorySerializer(category, data=request.data, partial=True)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-
-    def delete(self, request, pk):
-        category = get_object_or_404(Category, pk=pk)
-        category.delete()
-        return Response(
-            {"detail": "Category deleted successfully"},
-            status=status.HTTP_204_NO_CONTENT
-        )
+    def perform_create(self, serializer):
+        serializer.save(author=self.request.user)
